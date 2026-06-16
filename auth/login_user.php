@@ -3,11 +3,13 @@
 require_once '../config/database.php';
 require_once '../include/functions.php';
 
+
 // Si déjà connecté, rediriger
 if (isLoggedIn() && $_SESSION['role'] == 'utilisateur') {
     header("Location: ../utilisateur/dashboard.php");
     exit();
 }
+
 
 $error = '';
 $email = $_POST['email'] ?? $_COOKIE['remember_email'] ?? '';
